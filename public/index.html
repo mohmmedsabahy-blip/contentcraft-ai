@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContentCraft AI | أدوات الذكاء الاصطناعي لصناع المحتوى</title>
+  <meta name="description" content="عشر أدوات عربية بالذكاء الاصطناعي: عناوين ووصف يوتيوب، هاشتاغات، أفكار محتوى، أسماء قنوات وعلامات، منشورات فيسبوك وإنستغرام وأفكار تيك توك.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+
+  <header class="nav glass">
+    <a href="#top" class="logo"><span class="logo-mark">✦</span> ContentCraft AI</a>
+    <nav id="menu" class="menu" aria-label="التنقل الرئيسي">
+      <a href="#tools">الأدوات</a>
+      <a href="#workspace">مساحة العمل</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="themeBtn" class="icon-btn" aria-label="تبديل الوضع الليلي">🌙</button>
+      <button id="menuBtn" class="icon-btn menu-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>اكتب محتواك في ثوانٍ،<br>وانشغل بما تحبه</h1>
+      <p>عشر أدوات عربية تولّد العناوين والأوصاف والهاشتاغات والأفكار والمنشورات لقناتك وصفحاتك.</p>
+      <div class="hero-cta">
+        <a href="#tools" class="btn primary">ابدأ بأداة</a>
+        <a href="#contact" class="btn ghost">اقترح أداة جديدة</a>
+      </div>
+      <div class="demo glass" aria-label="مثال على نتيجة">
+        <div class="demo-q">الموضوع: تعلم البرمجة للمبتدئين</div>
+        <div class="demo-a" id="demoText"></div>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <h2>الأدوات</h2>
+      <p class="sub">اختر الأداة، اكتب موضوعك، واحصل على النتائج.</p>
+      <div id="toolsGrid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="workspace" class="section">
+      <div class="workspace glass">
+        <div class="ws-head">
+          <span id="wsIcon" class="ws-icon">✦</span>
+          <div>
+            <h2 id="wsTitle">مساحة العمل</h2>
+            <p id="wsDesc" class="sub">اختر أداة من الأعلى للبدء.</p>
+          </div>
+        </div>
+        <form id="genForm" class="gen-form">
+          <label for="topic">الموضوع</label>
+          <input id="topic" type="text" maxlength="200" placeholder="اختر أداة أولاً" required>
+          <label for="tone">النبرة</label>
+          <select id="tone"></select>
+          <button id="genBtn" type="submit" class="btn primary">ولّد المحتوى</button>
+        </form>
+        <div id="status" class="status" role="status"></div>
+        <div id="results" class="results"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="contact glass">
+        <h2>تواصل معنا</h2>
+        <p class="sub">رأي أو اقتراح أو مشكلة؟ اكتب لنا وسنرد عليك.</p>
+        <form id="contactForm" class="gen-form" novalidate>
+          <label for="cName">الاسم</label>
+          <input id="cName" name="name" type="text" maxlength="100" required>
+          <label for="cEmail">البريد الإلكتروني</label>
+          <input id="cEmail" name="email" type="email" maxlength="150" required dir="ltr">
+          <label for="cMsg">الرسالة</label>
+          <textarea id="cMsg" name="message" rows="5" maxlength="2000" required></textarea>
+          <button type="submit" class="btn primary">أرسل الرسالة</button>
+          <div id="cStatus" class="status" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer glass">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-mark">✦</span> ContentCraft AI</a>
+        <p class="sub">أدوات عربية لصناع المحتوى، مجانية وسريعة.</p>
+      </div>
+      <div>
+        <h3>الأدوات</h3>
+        <a href="#tools">عناوين ووصف يوتيوب</a>
+        <a href="#tools">هاشتاغات وأفكار</a>
+        <a href="#tools">منشورات التواصل</a>
+      </div>
+      <div>
+        <h3>الموقع</h3>
+        <a href="#workspace">مساحة العمل</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+    </div>
+    <div class="copy">© <span id="year"></span> ContentCraft AI. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
