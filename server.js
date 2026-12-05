@@ -22,7 +22,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.set('trust proxy', 1);
-app.use(express.json({ limit: '20kb' }));
+app.use(express.json({ limit: '10mb' }));      // ← السطر 25 (الجديد)
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -30,7 +30,8 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.static(path.join(__dirname, 'public')));
-
+app.use(express.static(path.join(__dirname, 'public')));   // ← السطر 32
+require('./routes')(app, limiter);                          // ← السطر 33 (جديد)
 /* ---------- محدد معدل الطلبات (بسيط، في الذاكرة) ---------- */
 function limiter(max, windowMs) {
   const hits = new Map();
